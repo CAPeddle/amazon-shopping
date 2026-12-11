@@ -203,8 +203,11 @@ class AmazonClient:
         signed out, and disappears once the session is authenticated. The
         greeting text is matched *exactly*, never by substring: "Hallo" prefixes
         both "Hallo, inloggen" and "Hallo, <name>".
+
+        The sign-in page markers count only when visible: a signed-in page
+        carries a hidden ``form[name='signIn']`` (``#ap_navbar_form``) in its nav.
         """
-        if "/ap/signin" in page.url or await X.exists(page, S.SIGN_IN_PAGE_MARKERS):
+        if "/ap/signin" in page.url or await X.any_visible(page, S.SIGN_IN_PAGE_MARKERS):
             return False
         if await X.exists(page, [S.NAV_SIGNIN_ROLE]):
             return False

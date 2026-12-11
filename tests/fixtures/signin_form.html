@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- A visible sign-in form, served at an address that is not /ap/signin, on a page whose
+     nav reads signed in. Every other tell says "signed in", so only the sign-in page
+     markers can report this session as signed out. -->
+<html lang="nl"><body>
+<div id="nav-belt">
+  <div id="nav-link-accountList" class="nav-a nav-a-2">
+    <div class="nav-line-1-container"><span id="nav-link-accountList-nav-line-1" class="nav-line-1">Hello, Chris</span></div>
+  </div>
+</div>
+<form name="signIn" method="post" action="https://www.amazon.nl/ap/signin">
+  <label for="ap_email">E-mailadres of mobiel nummer</label>
+  <input type="email" id="ap_email" name="email">
+  <input type="submit" value="Doorgaan">
+</form>
+</body></html>
