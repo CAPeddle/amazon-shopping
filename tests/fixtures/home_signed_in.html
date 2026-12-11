@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- A signed-in amazon.nl front page, as observed live on 2026-12-11. Two shapes the
+     older fixtures lack: the account element is a <div> with no href, and the nav
+     carries Amazon's own sign-in form (form#ap_navbar_form, name="signIn") inside a
+     flyout that stays hidden while signed in. That hidden form must not read as
+     "this is a sign-in page". -->
+<html lang="en"><body>
+<div id="nav-belt">
+  <a href="/gp/cart/view.html" aria-label="0 items in cart" id="nav-cart"><span id="nav-cart-count">0</span></a>
+  <div id="nav-link-accountList" class="nav-a nav-a-2">
+    <div class="nav-line-1-container"><span id="nav-link-accountList-nav-line-1" class="nav-line-1">Hello, Chris</span></div>
+    <span class="nav-line-2">Account &amp; Lists</span>
+  </div>
+  <div id="nav-flyout-accountList" style="display:none">
+    <form name="signIn" id="ap_navbar_form" method="post" action="">
+      <input type="hidden" name="appActionToken" value="x">
+    </form>
+  </div>
+</div>
+<h1>Welcome</h1>
+</body></html>

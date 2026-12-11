@@ -68,6 +68,17 @@ async def exists(scope: Page | Locator, candidates: list[str]) -> bool:
     return False
 
 
+async def any_visible(scope: Page | Locator, candidates: list[str]) -> bool:
+    """Whether any candidate selector matches at least one *visible* element."""
+    for selector in candidates:
+        try:
+            if await scope.locator(selector).filter(visible=True).count() > 0:
+                return True
+        except PlaywrightError:
+            continue
+    return False
+
+
 async def first_locator(scope: Page | Locator, candidates: list[str]) -> Locator | None:
     """The first candidate selector that matches, as a Locator."""
     for selector in candidates:

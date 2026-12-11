@@ -195,6 +195,24 @@ class TestSessionStatus:
         assert status.state == "signed_out"
         assert "login" in status.detail
 
+    async def test_a_hidden_nav_signin_form_does_not_read_as_signed_out(
+        self, amazon_client: AmazonClient, fake_amazon: FakeAmazon
+    ) -> None:
+        """amazon.nl keeps a hidden sign-in form in the nav of a signed-in page."""
+        fake_amazon.route(r"amazon\.nl/?$", "home_signed_in.html")
+        status = await amazon_client.session_status()
+        assert status.state == "authenticated", "a hidden form#ap_navbar_form is not a sign-in page"
+        assert status.signed_in is True
+
+    async def test_a_visible_signin_form_still_reads_as_signed_out(
+        self, amazon_client: AmazonClient, fake_amazon: FakeAmazon
+    ) -> None:
+        """Off the /ap/signin address, only the sign-in page markers can tell."""
+        fake_amazon.route(r"amazon\.nl/?$", "signin_form.html")
+        status = await amazon_client.session_status()
+        assert status.state == "signed_out"
+        assert status.signed_in is False
+
     async def test_a_network_failure_raises_the_right_error_from_a_tool(
         self, amazon_client: AmazonClient, fake_amazon: FakeAmazon
     ) -> None:
